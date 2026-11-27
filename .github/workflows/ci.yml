@@ -61,6 +61,13 @@ jobs:
         env:
           DATABASE_URL: postgresql://keymarket:keymarket123@localhost:5432/keymarket
         run: npx prisma migrate deploy
+        
+      # Заполняем базу тестовыми данными (категории, пользователи, товар)
+      - name: Seed database
+        working-directory: KeyMarket/backend
+        env:
+          DATABASE_URL: postgresql://keymarket:keymarket123@localhost:5432/keymarket
+        run: npx prisma db seed
 
       # Запускаем тесты бэкенда
       - name: Run backend tests
